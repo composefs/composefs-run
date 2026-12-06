@@ -57,18 +57,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "async-channel"
-version = "2.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "924ed96dd52d1b75e9c1a3e6275715fd320f5f9439fb5a4a11fa51f4221158d2"
-dependencies = [
- "concurrent-queue",
- "event-listener-strategy",
- "futures-core",
- "pin-project-lite",
-]
-
-[[package]]
 name = "async-compression"
 version = "0.4.51"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -315,7 +303,32 @@ version = "0.9.4"
 source = "git+https://github.com/containers/composefs-rs?rev=3280e06f562c732205bf4d832809ac8a0fde4ad3#3280e06f562c732205bf4d832809ac8a0fde4ad3"
 dependencies = [
  "anyhow",
- "composefs-ioctls",
+ "composefs-ioctls 0.9.4",
+ "fn-error-context",
+ "hex",
+ "log",
+ "once_cell",
+ "openssl",
+ "rand 0.10.3",
+ "rustix",
+ "serde",
+ "serde_json",
+ "serde_repr",
+ "thiserror",
+ "tokio",
+ "tokio-stream",
+ "xxhash-rust",
+ "zerocopy",
+ "zstd 0.14.3",
+]
+
+[[package]]
+name = "composefs"
+version = "0.10.1"
+source = "git+https://github.com/containers/composefs-rs?rev=0be2e954e93ac2b32070063e8f97803ba580aa17#0be2e954e93ac2b32070063e8f97803ba580aa17"
+dependencies = [
+ "anyhow",
+ "composefs-ioctls 0.10.1",
  "fn-error-context",
  "hex",
  "log",
@@ -341,7 +354,7 @@ version = "0.9.4"
 source = "git+https://github.com/containers/composefs-rs?rev=3280e06f562c732205bf4d832809ac8a0fde4ad3#3280e06f562c732205bf4d832809ac8a0fde4ad3"
 dependencies = [
  "anyhow",
- "composefs",
+ "composefs 0.9.4",
  "fuser",
  "log",
  "memmap2",
@@ -360,16 +373,25 @@ dependencies = [
 ]
 
 [[package]]
+name = "composefs-ioctls"
+version = "0.10.1"
+source = "git+https://github.com/containers/composefs-rs?rev=0be2e954e93ac2b32070063e8f97803ba580aa17#0be2e954e93ac2b32070063e8f97803ba580aa17"
+dependencies = [
+ "rustix",
+ "thiserror",
+]
+
+[[package]]
 name = "composefs-oci"
-version = "0.9.4"
-source = "git+https://github.com/containers/composefs-rs?rev=3280e06f562c732205bf4d832809ac8a0fde4ad3#3280e06f562c732205bf4d832809ac8a0fde4ad3"
+version = "0.10.1"
+source = "git+https://github.com/containers/composefs-rs?rev=0be2e954e93ac2b32070063e8f97803ba580aa17#0be2e954e93ac2b32070063e8f97803ba580aa17"
 dependencies = [
  "anyhow",
  "async-compression",
  "base64",
  "bytes",
  "cap-std-ext",
- "composefs",
+ "composefs 0.10.1",
  "composefs-splitdirfdstream",
  "composefs-storage",
  "containers-image-proxy",
@@ -383,6 +405,7 @@ dependencies = [
  "serde",
  "serde_json",
  "tar-core",
+ "tempfile",
  "thiserror",
  "tokio",
  "tokio-util",
@@ -400,7 +423,7 @@ dependencies = [
  "chrono",
  "clap",
  "clap_complete",
- "composefs",
+ "composefs 0.9.4",
  "composefs-fuse",
  "composefs-oci",
  "env_logger",
@@ -418,8 +441,8 @@ dependencies = [
 
 [[package]]
 name = "composefs-splitdirfdstream"
-version = "0.9.4"
-source = "git+https://github.com/containers/composefs-rs?rev=3280e06f562c732205bf4d832809ac8a0fde4ad3#3280e06f562c732205bf4d832809ac8a0fde4ad3"
+version = "0.10.1"
+source = "git+https://github.com/containers/composefs-rs?rev=0be2e954e93ac2b32070063e8f97803ba580aa17#0be2e954e93ac2b32070063e8f97803ba580aa17"
 dependencies = [
  "openssl",
  "rand 0.10.3",
@@ -431,8 +454,8 @@ dependencies = [
 
 [[package]]
 name = "composefs-storage"
-version = "0.9.4"
-source = "git+https://github.com/containers/composefs-rs?rev=3280e06f562c732205bf4d832809ac8a0fde4ad3#3280e06f562c732205bf4d832809ac8a0fde4ad3"
+version = "0.10.1"
+source = "git+https://github.com/containers/composefs-rs?rev=0be2e954e93ac2b32070063e8f97803ba580aa17#0be2e954e93ac2b32070063e8f97803ba580aa17"
 dependencies = [
  "anyhow",
  "base64",
@@ -522,9 +545,9 @@ dependencies = [
 
 [[package]]
 name = "containers-image-proxy"
-version = "0.11.0"
+version = "0.11.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a3246dd5271aa01ab3d2a5346ef5059ff158e135d59da2d5d3a27954c6704f2c"
+checksum = "c4002d7772063a418d9cd5fe413b9fdd8af154ed34606251fde4d4c722234b60"
 dependencies = [
  "cap-std-ext",
  "futures-util",
@@ -855,10 +878,7 @@ version = "2.6.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f78e10609fe0e0b3f4157ffab1876319b5b0db102a2c60dc4626306dc46b44ad"
 dependencies = [
- "fastrand",
  "futures-core",
- "futures-io",
- "parking",
  "pin-project-lite",
 ]
 
@@ -892,8 +912,10 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0d50a92467f8ba5dd6e3ee5d4bd04d73ab2e4e1c44474a0674821dfce14b79bc"
 dependencies = [
  "futures-core",
+ "futures-io",
  "futures-macro",
  "futures-task",
+ "memchr",
  "pin-project-lite",
  "slab",
 ]
@@ -1271,9 +1293,9 @@ dependencies = [
 
 [[package]]
 name = "ocidir"
-version = "0.8.0"
+version = "0.9.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a778b15397a580c0b7343969fd4b2a26abc5de08cdfd713d36f65b94803c9226"
+checksum = "8e7b1acd1514932a2f1a75d9238d4035af720057f2c2f999ca175ffd0cc84a9f"
 dependencies = [
  "camino",
  "canon-json",
@@ -2343,6 +2365,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "550a2b930b62486a393c52d5c3b84bff264b28aa437ed64694d31e93b1757af7"
 
 [[package]]
+name = "zcheapstr"
+version = "1.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2da34e7164b75d803c3197b86e6cf61b874106fbd472c5082575a8bc5fbd0907"
+
+[[package]]
 name = "zerocopy"
 version = "0.8.63"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2370,20 +2398,21 @@ checksum = "b268e58e7c693d7c271f93ffc4ba3b380412554231c85bf61ca7af91042a4112"
 
 [[package]]
 name = "zlink"
-version = "0.7.1"
+version = "0.9.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "706aa8f0ed19681e7e95291fdea930a10485257820999797c2eb3051b22e888b"
+checksum = "0ca12288e91494d944b73f11371f941ab2e286b8be216b34885e1b22729b229d"
 dependencies = [
  "zlink-core",
  "zlink-smol",
  "zlink-tokio",
+ "zlink-zruntime",
 ]
 
 [[package]]
 name = "zlink-core"
-version = "0.7.1"
+version = "0.9.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8f77dd6d1dc0520a668f5640fef2d51dc39df22a939e7c827019d0a2edafe3cc"
+checksum = "78f6da4dabe11ff866d2f558e5020dcff24dc6a0804136702cf663ec2e20f188"
 dependencies = [
  "futures-util",
  "itoa",
@@ -2396,39 +2425,49 @@ dependencies = [
  "tracing",
  "zlink-idl",
  "zlink-macros",
+ "zlink-names",
 ]
 
 [[package]]
 name = "zlink-idl"
-version = "0.7.1"
+version = "0.9.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "92b13734a025195596b4d855ddf1e66a5e74533564a7d1b0a8d072dd00e2c6ef"
+checksum = "47c109a8267b0136e69d3388fb88404f90b454a1bc927e7db0a7c00ef9392c46"
 dependencies = [
- "winnow 0.7.15",
+ "zlink-names",
 ]
 
 [[package]]
 name = "zlink-macros"
-version = "0.7.1"
+version = "0.9.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c09c588f0c465b5f17ac9ee187b34ca2b73b06c4a67c6170b856387dbede4cc7"
+checksum = "85547a58cc30bf9adcef4d07bcd6424fc93dbff10b0ecb9796684d1eaea89382"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 2.0.119",
- "zlink-idl",
+ "syn 3.0.9",
+ "zlink-names",
+]
+
+[[package]]
+name = "zlink-names"
+version = "0.9.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f24e03c07a8aca8c447162c4cb5a0e766f4a3cae979f9fa82d5c2c77ab4f1f4b"
+dependencies = [
+ "serde",
+ "winnow 0.7.15",
+ "zcheapstr",
 ]
 
 [[package]]
 name = "zlink-smol"
-version = "0.7.1"
+version = "0.9.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "62c3ee8faa545275ae31816a08455209872da51ef8a3cb46dbe97c9a5f838f34"
+checksum = "3c42a81e9cf126297dbbfab01a580944d4963151b27cf7274d8389698996adbf"
 dependencies = [
  "async-broadcast",
- "async-channel",
  "async-io",
- "futures-lite",
  "futures-util",
  "pin-project-lite",
  "zlink-core",
@@ -2436,9 +2475,9 @@ dependencies = [
 
 [[package]]
 name = "zlink-tokio"
-version = "0.7.1"
+version = "0.9.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d7fbaa1ec22ae711a158c85220007e8d8c5289591577729679215fce3e960747"
+checksum = "5c40de260d8315b71274a18c9762a442198c33464dedeaf63a4f8777cbf39f8c"
 dependencies = [
  "futures-util",
  "pin-project-lite",
@@ -2448,10 +2487,37 @@ dependencies = [
 ]
 
 [[package]]
+name = "zlink-zruntime"
+version = "0.9.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d23f17ac77d8b8b2dcf5bfec982b6dbc1f7b34b1befe55b3bd721b7c2087982c"
+dependencies = [
+ "futures-core",
+ "futures-util",
+ "pin-project-lite",
+ "zlink-core",
+ "zruntime",
+]
+
+[[package]]
 name = "zmij"
 version = "1.0.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b"
+
+[[package]]
+name = "zruntime"
+version = "0.2.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ac67096b97c00742108c4674db6bb6178adb78c4b66a506b0e4a7a9593aa5d9e"
+dependencies = [
+ "futures-core",
+ "futures-io",
+ "rustix",
+ "socket2",
+ "tracing",
+ "windows-sys 0.61.2",
+]
 
 [[package]]
 name = "zstd"
